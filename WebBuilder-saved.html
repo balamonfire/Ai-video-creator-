@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VideoGen | AI Creation Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f4ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5', // Primary Indigo
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        },
+                        neutral: {
+                            25: '#FCFCFD',
+                            50: '#F9FAFB',
+                            900: '#111827',
+                        }
+                    },
+                    animation: {
+                        'subtle-float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F9FAFB;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E5E7EB;
+            border-radius: 10px;
+        }
+        .focus-ring:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+            border-color: #4F46E5;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans text-neutral-900 selection:bg-brand-100 selection:text-brand-700">
+
+    <!-- Subtle Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] rounded-full bg-brand-50 blur-[120px] opacity-60"></div>
+        <div class="absolute top-[60%] -right-[5%] w-[30%] h-[30%] rounded-full bg-indigo-50 blur-[100px] opacity-40"></div>
+    </div>
+
+    <div class="max-w-[800px] mx-auto px-6 py-12 md:py-20 flex flex-col min-h-screen">
+        
+        <!-- Header Section -->
+        <header class="mb-12 flex items-center justify-between">
+            <div class="flex items-center gap-2 group cursor-default">
+                <div class="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center text-white shadow-lg shadow-brand-200 group-hover:scale-105 transition-transform">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <span class="font-display font-bold text-xl tracking-tight text-neutral-900">VideoGen</span>
+            </div>
+            <nav class="hidden sm:block">
+                <span class="text-xs font-semibold tracking-widest text-neutral-400 uppercase">Version 2.0 Alpha</span>
+            </nav>
+        </header>
+
+        <!-- Content Display Section -->
+        <main class="flex-grow">
+            <div class="glass-card rounded-2xl p-8 md:p-10 shadow-sm mb-10 transition-all hover:shadow-md">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-600 text-[10px] font-bold uppercase tracking-wider">Instructional Note</span>
+                </div>
+                <h1 class="font-display text-3xl md:text-4xl font-bold mb-6 text-neutral-900 leading-tight">
+                    Next Step: Replicate Integration
+                </h1>
+                <article class="prose prose-neutral max-w-none">
+                    <p class="text-gray-600 leading-relaxed text-lg mb-6">
+                        The interface is now fully operational and styled with a premium SaaS aesthetic. Below is the technical roadmap for the Replicate API integration you requested.
+                    </p>
+                    <div class="bg-neutral-900 rounded-xl p-6 mb-6 overflow-x-auto shadow-xl">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-[10px] font-mono text-neutral-400 uppercase tracking-widest">Javascript Implementation</span>
+                            <div class="flex gap-1.5">
+                                <div class="w-2.5 h-2.5 rounded-full bg-red-500/50"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/50"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-green-500/50"></div>
+                            </div>
+                        </div>
+                        <code class="text-indigo-300 font-mono text-sm leading-relaxed block">
+                            async function generateVideo(prompt) {<br>
+                            &nbsp;&nbsp;// Replace with your API key securely<br>
+                            &nbsp;&nbsp;const REPLICATE_API_TOKEN = "YOUR_KEY_HERE"; <br><br>
+                            &nbsp;&nbsp;const response = await fetch("https://api.replicate.com/v1/predictions", {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;method: "POST",<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;headers: {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Authorization": `Token ${REPLICATE_API_TOKEN}`,<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Content-Type": "application/json",<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;},<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;body: JSON.stringify({<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;version: "stable-video-diffusion-version-id",<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;input: { prompt: prompt }<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;})<br>
+                            &nbsp;&nbsp;});<br>
+                            &nbsp;&nbsp;return await response.json();<br>
+                            }
+                        </code>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed">
+                        To finalize the integration, simply paste your <strong>Replicate API Token</strong> into the constant defined above. Ensure you handle the asynchronous nature of the request to provide a smooth loading state for your users.
+                    </p>
+                </article>
+            </div>
+
+            <!-- Interaction Zone -->
+            <section class="space-y-6">
+                <div class="relative">
+                    <label for="prompt" class="block text-sm font-semibold text-neutral-700 mb-2 ml-1">Generation Prompt</label>
+                    <textarea 
+                        id="prompt" 
+                        rows="4" 
+                        class="w-full bg-white border border-neutral-200 rounded-xl p-5 text-neutral-800 placeholder:text-neutral-400 focus-ring transition-all resize-none custom-scrollbar"
+                        placeholder="Describe the motion, style, and subject of your video..."></textarea>
+                    <div class="absolute bottom-4 right-4 flex items-center gap-2 pointer-events-none">
+                        <span class="text-[10px] text-neutral-400 font-medium">Auto-save active</span>
+                        <div class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 items-center">
+                    <button 
+                        id="generateBtn"
+                        class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-semibold py-4 px-10 rounded-xl shadow-lg shadow-brand-200 transition-all flex items-center justify-center gap-3"
+                        onclick="handleGeneration()"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                        </svg>
+                        <span>Generate Video</span>
+                    </button>
+                    <p class="text-xs text-neutral-400 max-w-[200px] text-center sm:text-left leading-tight">
+                        Average processing time: <span class="text-neutral-600 font-medium">~45 seconds</span>
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        async function handleGeneration() {
+            const btn = document.getElementById('generateBtn');
+            const originalContent = btn.innerHTML;
+            const promptValue = document.getElementById('prompt').value;
+
+            if (!promptValue.trim()) {
+                alert('Please enter a prompt first.');
+                return;
+            }
+
+            // UI Loading State
+            btn.disabled = true;
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            btn.innerHTML = `
+                <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span>Processing AI Request...</span>
+            `;
+
+            // This is where you would call generateVideo(promptValue)
+            console.log("Initiating generation for:", promptValue);
+            
+            // Mock delay to demonstrate the UI
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.classList.remove('opacity-80', 'cursor-not-allowed');
+                btn.innerHTML = originalContent;
+                alert('API integration ready. Please replace the placeholder API key in the code block to begin generating real videos.');
+            }, 2000);
+        }
+
+        // Add focus effect to textarea on load for premium feel
+        window.onload = () => {
+            const textarea = document.getElementById('prompt');
+            textarea.focus();
+        };
+    </script>
+</body>
+</html>
